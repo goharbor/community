@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="660" viewBox="0 0 760 660" font-family="Metropolis, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Mockup: Create / edit scan policy modal</title>
+  <rect width="760" height="660" fill="#ffffff"/>
+  <rect width="760" height="620" fill="#8c8c8c" opacity="0.35"/>
+  <rect x="40" y="20" width="680" height="580" fill="#ffffff" stroke="#bbbbbb"/>
+  <text x="70" y="62" font-size="20" fill="#313131">New scan policy</text>
+  <text x="690" y="60" font-size="18" fill="#565656">×</text>
+
+  <g fill="#565656">
+    <text x="70" y="108">Name *</text>
+    <text x="70" y="148">Description</text>
+    <text x="70" y="196" font-weight="bold" fill="#313131">Filters</text>
+    <text x="70" y="230">Projects</text>
+    <text x="70" y="270">Repositories</text>
+    <text x="70" y="310">Tags</text>
+    <text x="70" y="378">Labels</text>
+    <text x="70" y="418">Pushed within</text>
+    <text x="70" y="458">Pulled within</text>
+    <text x="70" y="506" font-weight="bold" fill="#313131">Trigger</text>
+    <text x="70" y="540">Type</text>
+  </g>
+
+  <g fill="none" stroke="#9a9a9a">
+    <line x1="210" y1="112" x2="660" y2="112"/>
+    <line x1="210" y1="152" x2="660" y2="152"/>
+    <line x1="210" y1="274" x2="660" y2="274"/>
+    <line x1="210" y1="314" x2="660" y2="314"/>
+    <line x1="210" y1="422" x2="280" y2="422"/>
+    <line x1="210" y1="462" x2="280" y2="462"/>
+  </g>
+  <text x="212" y="106" fill="#313131">prod-weekly</text>
+
+  <!-- project chips -->
+  <rect x="210" y="214" width="62" height="24" rx="12" fill="#e1f1f6" stroke="#0072a3"/><text x="222" y="231" fill="#0072a3">prod ×</text>
+  <rect x="280" y="214" width="86" height="24" rx="12" fill="#e1f1f6" stroke="#0072a3"/><text x="292" y="231" fill="#0072a3">platform ×</text>
+  <text x="378" y="231" fill="#8c8c8c">Search projects… (empty = all projects)</text>
+
+  <text x="212" y="268" fill="#313131">**</text>
+  <text x="440" y="268" fill="#8c8c8c" font-size="12">doublestar, e.g. team-a/**</text>
+  <text x="212" y="308" fill="#313131">release-*</text>
+  <text x="440" y="308" fill="#8c8c8c" font-size="12">doublestar, matches any tag</text>
+
+  <!-- warning -->
+  <rect x="210" y="326" width="450" height="28" fill="#fff4e5" stroke="#efc006"/>
+  <text x="222" y="345" fill="#6b4f00" font-size="12">⚠ Untagged artifacts are not scanned when a tag filter is set.</text>
+  <circle cx="672" cy="340" r="11" fill="#c92100"/><text x="668" y="345" fill="#fff" font-weight="bold">D</text>
+
+  <text x="212" y="382" fill="#8c8c8c">Select labels… (all must match)</text>
+  <text x="222" y="416" fill="#313131">7</text><text x="290" y="418" fill="#565656">days</text>
+  <text x="290" y="458" fill="#565656">days</text>
+  <text x="340" y="458" fill="#8c8c8c" font-size="12">Disabled: pull time updates are turned off in system settings.</text>
+
+  <!-- trigger -->
+  <circle cx="218" cy="536" r="7" fill="none" stroke="#565656"/><text x="232" y="541" fill="#313131">Manual</text>
+  <circle cx="318" cy="536" r="7" fill="none" stroke="#0072a3"/><circle cx="318" cy="536" r="4" fill="#0072a3"/><text x="332" y="541" fill="#313131">Scheduled</text>
+  <rect x="430" y="522" width="230" height="28" fill="#fafafa" stroke="#9a9a9a"/>
+  <text x="440" y="541" fill="#313131">Weekly · Sun 02:00  (cron editor)</text>
+  <rect x="210" y="560" width="14" height="14" fill="#0072a3"/><text x="212" y="572" fill="#fff" font-size="11">✓</text>
+  <text x="232" y="572" fill="#313131">Enabled</text>
+
+  <rect x="470" y="556" width="90" height="30" rx="3" fill="#ffffff" stroke="#0072a3"/><text x="490" y="576" fill="#0072a3">CANCEL</text>
+  <rect x="570" y="556" width="90" height="30" rx="3" fill="#0072a3"/><text x="598" y="576" fill="#ffffff">SAVE</text>
+  <text x="40" y="645" font-size="12" fill="#565656"><tspan font-weight="bold" fill="#c92100">D</tspan>  Inline coverage warnings. Client-side checks mirror the API caps (≤100 projects, ≤20 labels, days 0–3650).</text>
+</svg>

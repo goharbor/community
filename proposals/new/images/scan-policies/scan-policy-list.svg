@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" font-family="Metropolis, Helvetica, Arial, sans-serif" font-size="13">
+  <title>Mockup: Scan policies section on Interrogation Services / Vulnerability</title>
+  <rect width="1000" height="520" fill="#ffffff"/>
+  <!-- top nav -->
+  <rect width="1000" height="44" fill="#25333d"/>
+  <text x="20" y="28" fill="#ffffff" font-size="15" font-weight="bold">Harbor</text>
+  <text x="120" y="28" fill="#c1cdd4">Interrogation Services  ›  Vulnerability</text>
+  <!-- tabs -->
+  <text x="20" y="80" fill="#0072a3" font-weight="bold">Scanners</text>
+  <text x="110" y="80" fill="#0072a3" font-weight="bold">Vulnerability</text>
+  <rect x="106" y="88" width="92" height="3" fill="#0072a3"/>
+  <line x1="20" y1="91" x2="980" y2="91" stroke="#cccccc"/>
+
+  <!-- legacy block (unchanged) -->
+  <rect x="20" y="106" width="960" height="70" fill="#fafafa" stroke="#dddddd"/>
+  <text x="34" y="130" font-weight="bold" fill="#313131">Schedule to scan all</text>
+  <text x="34" y="155" fill="#565656">Daily  ·  next run 2026-12-02 00:00</text>
+  <rect x="790" y="128" width="70" height="28" rx="3" fill="#ffffff" stroke="#0072a3"/>
+  <text x="808" y="147" fill="#0072a3">EDIT</text>
+  <rect x="870" y="128" width="96" height="28" rx="3" fill="#0072a3"/>
+  <text x="884" y="147" fill="#ffffff">SCAN NOW</text>
+  <circle cx="972" cy="112" r="11" fill="#c92100"/><text x="968" y="117" fill="#fff" font-weight="bold">A</text>
+
+  <!-- policies header -->
+  <text x="20" y="214" font-size="16" font-weight="bold" fill="#313131">Scan policies</text>
+  <rect x="826" y="196" width="140" height="30" rx="3" fill="#0072a3"/>
+  <text x="846" y="216" fill="#ffffff">+ NEW POLICY</text>
+
+  <!-- table -->
+  <rect x="20" y="238" width="960" height="34" fill="#f2f2f2" stroke="#dddddd"/>
+  <g fill="#565656" font-weight="bold">
+    <text x="34" y="260">Name</text><text x="190" y="260">Filters</text><text x="500" y="260">Trigger</text>
+    <text x="640" y="260">Enabled</text><text x="770" y="260">Last execution</text>
+  </g>
+  <g stroke="#dddddd"><line x1="20" y1="314" x2="980" y2="314"/><line x1="20" y1="356" x2="980" y2="356"/><line x1="20" y1="398" x2="980" y2="398"/></g>
+
+  <g fill="#313131">
+    <text x="34" y="298" fill="#0072a3">prod-weekly</text>
+    <text x="190" y="298">projects: prod, platform · tag: release-*</text>
+    <text x="500" y="298">Sun 02:00</text>
+    <text x="640" y="298" fill="#318700">● On</text>
+    <text x="770" y="298">Success · 412 submitted</text>
+    <text x="950" y="298" font-weight="bold">⋮</text>
+
+    <text x="34" y="340" fill="#0072a3">recent-pushes</text>
+    <text x="190" y="340">pushed within 7 days</text>
+    <text x="500" y="340">Hourly</text>
+    <text x="640" y="340" fill="#318700">● On</text>
+    <text x="770" y="340">Running · 38%</text>
+    <text x="950" y="340" font-weight="bold">⋮</text>
+
+    <text x="34" y="382" fill="#0072a3">team-x-nightly</text>
+    <text x="190" y="382" fill="#c92100">projects: (all referenced projects deleted)</text>
+    <text x="500" y="382">Daily 01:00</text>
+    <text x="640" y="382" fill="#8c8c8c">○ Auto-disabled</text>
+    <text x="770" y="382" fill="#c92100">Error · references deleted</text>
+    <text x="950" y="382" font-weight="bold">⋮</text>
+  </g>
+  <circle cx="972" cy="372" r="11" fill="#c92100"/><text x="968" y="377" fill="#fff" font-weight="bold">C</text>
+
+  <!-- row action menu -->
+  <rect x="820" y="300" width="130" height="118" fill="#ffffff" stroke="#bbbbbb"/>
+  <g fill="#313131"><text x="834" y="322">Edit</text><text x="834" y="346">Run now</text><text x="834" y="370">Executions</text><text x="834" y="394">Stop</text></g>
+  <text x="834" y="412" fill="#c92100">Delete</text>
+  <circle cx="972" cy="282" r="11" fill="#c92100"/><text x="968" y="287" fill="#fff" font-weight="bold">B</text>
+
+  <!-- legend -->
+  <g font-size="12" fill="#565656">
+    <text x="20" y="450"><tspan font-weight="bold" fill="#c92100">A</tspan>  The existing "Schedule to scan all" block is unchanged. Policies are additive.</text>
+    <text x="20" y="470"><tspan font-weight="bold" fill="#c92100">B</tspan>  Row actions. "Run now" returns 409 while the policy is running; "Delete" on a running policy asks to stop it first.</text>
+    <text x="20" y="490"><tspan font-weight="bold" fill="#c92100">C</tspan>  Fail-closed: when every referenced project/label is deleted, the run errors and the policy is disabled. It never widens to all projects.</text>
+    <text x="20" y="510">Without a default scanner: "New policy", "Run now" and enabling are disabled; list, disable and delete keep working.</text>
+  </g>
+</svg>
