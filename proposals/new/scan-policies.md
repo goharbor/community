@@ -39,7 +39,7 @@ Policies are **system-level** and managed by system administrators, like Scan Al
 
 ### Filters
 
-All filters are optional and are combined with **AND**. A policy with no filters selects the same artifacts as Scan All, except accessories. See [Compatibility](#compatibility).
+All filters are optional and are combined with **AND**. An unset filter, an empty list or a `0` day count means "no constraint". A policy with no filters selects the same artifacts as Scan All, except accessories. See [Compatibility](#compatibility).
 
 | Filter | Type | Semantics |
 |---|---|---|
@@ -47,10 +47,13 @@ All filters are optional and are combined with **AND**. A policy with no filters
 | `repository` | doublestar pattern | Repository name without the project prefix, for example `team-a/**`. |
 | `tag` | doublestar pattern | The artifact has at least one tag that matches. **Untagged artifacts are excluded** when this filter is set. |
 | `label_ids` | list of IDs (max 20) | The artifact has **all** of these labels. |
-| `pushed_within_days` | int (0-3650) | The artifact was pushed within the last N days. |
-| `pulled_within_days` | int (0-3650) | The artifact was pulled within the last N days. It requires pull-time updates to be enabled (see below). |
+| `pushed_within_days` | int (0-3650) | The artifact was pushed within the last N days. `0` (the default) disables this filter. |
+| `pulled_within_days` | int (0-3650) | The artifact was pulled within the last N days. `0` (the default) disables this filter. It requires pull-time updates to be enabled (see below). |
 
-**Fail closed on deleted references.** Projects and labels can be deleted after a policy is saved. When some of them are gone, the run uses the remaining ones and records the missing IDs in the execution summary. When **all** referenced projects (or all referenced labels) are gone, the run ends with an `Error` status and the policy is automatically disabled. A policy whose references are deleted never widens to "all projects".
+**Fail closed on deleted references.** Projects and labels can be deleted after a policy is saved. A deleted reference must never make a policy select more artifacts than it did when it was saved:
+
+* **Projects** are an OR list, so dropping one narrows the selection. When some referenced projects are gone, the run uses the remaining ones and records the missing IDs in the execution summary. When **all** of them are gone, the run ends with an `Error` status and the policy is automatically disabled. It never widens to "all projects".
+* **Labels** are an AND list, so dropping one would widen the selection (a policy requiring A and B would match artifacts with only A). When **any** referenced label is gone, the run ends with an `Error` status, records the missing IDs, and the policy is automatically disabled until an administrator updates its labels.
 
 ### Triggers and executions
 
@@ -197,7 +200,7 @@ A single scope attached to Scan All, for example via a request header or an extr
 * **Database:** one new table, `scan_policy`. Existing data is not migrated. No existing columns change.
 * **RBAC:** a new `scan-policy` resource. Existing roles and robot permissions are unchanged.
 * **Upgrade:** no action needed. Installations without policies behave exactly as before.
-* **Downgrade:** Harbor has no down migrations. After a downgrade, remove leftover policy schedules with `DELETE FROM schedule WHERE vendor_type = 'SCAN_POLICY';`. The `scan_policy` table can be dropped or left in place.
+* **Downgrade:** Harbor has no down migrations. **Before** downgrading, on the newer version, disable or delete every scan policy and stop any running policy execution. This goes through the scheduler, which stops the periodic Jobservice job before it deletes the schedule record. Deleting `schedule` rows directly with SQL is not enough, because it skips that step and leaves periodic jobs behind. The `scan_policy` table can then be dropped or left in place.
 * **Accessories:** a policy with no filters is not identical to Scan All, because policies skip accessories. This is intentional and documented.
 
 ## Implementation
