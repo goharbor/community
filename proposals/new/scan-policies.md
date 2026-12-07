@@ -39,7 +39,7 @@ Policies are **system-level** and managed by system administrators, like Scan Al
 
 ### Filters
 
-All filters are optional and are combined with **AND**. An unset filter, an empty list or a `0` day count means "no constraint". A policy with no filters selects the same artifacts as Scan All, except accessories. See [Compatibility](#compatibility).
+All filters are optional and are combined with **AND**. An unset filter, an empty list or a `0` day count means "no constraint". A policy with no filters selects the same artifacts as Scan All.
 
 | Filter | Type | Semantics |
 |---|---|---|
@@ -164,7 +164,7 @@ Policies select a **subset** by design. These cases are documented and shown in 
 
 * With a `tag` filter, untagged artifacts (pushed or pulled by digest only) are **not** scanned.
 * `pulled_within_days` relies on the artifact pull time. When `pull_time_update_disable` is on, pull times are not updated, so the filter cannot match recently pulled images. The UI disables the field and the API warns.
-* Accessories (signatures, SBOMs and similar) are not scanned by policies. Legacy Scan All does iterate them.
+* Accessories (signatures, SBOMs and similar) are not scanned by policies, the same as Scan All.
 * Scan on push is unaffected. Per-project `auto_scan` still scans new pushes.
 
 ## Non-Goals
@@ -201,7 +201,7 @@ A single scope attached to Scan All, for example via a request header or an extr
 * **RBAC:** a new `scan-policy` resource. Existing roles and robot permissions are unchanged.
 * **Upgrade:** no action needed. Installations without policies behave exactly as before.
 * **Downgrade:** Harbor has no down migrations. **Before** downgrading, on the newer version, disable or delete every scan policy and stop any running policy execution. This goes through the scheduler, which stops the periodic Jobservice job before it deletes the schedule record. Deleting `schedule` rows directly with SQL is not enough, because it skips that step and leaves periodic jobs behind. The `scan_policy` table can then be dropped or left in place.
-* **Accessories:** a policy with no filters is not identical to Scan All, because policies skip accessories. This is intentional and documented.
+* **Selection:** a policy with no filters selects the same artifacts as Scan All. Both skip accessories.
 
 ## Implementation
 
