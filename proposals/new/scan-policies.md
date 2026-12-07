@@ -31,7 +31,7 @@ A **scan policy** has:
 |---|---|
 | `name` | Unique, required. |
 | `description` | Optional. |
-| `enabled` | A disabled policy keeps its configuration but is never scheduled. |
+| `enabled` | A disabled policy keeps its configuration but never runs: it is not scheduled, and "run now" returns `412 Precondition Failed`. |
 | `filters` | Selects which artifacts are scanned (see below). |
 | `trigger` | `manual`, or `scheduled` with a cron expression (same format as the Scan All schedule). |
 
@@ -80,7 +80,7 @@ sequenceDiagram
 * **One run per policy at a time.** A cron trigger fires while the policy is still running: the trigger is skipped and logged. "Run now" on a running policy returns `409 Conflict`.
 * **Overlap between policies.** An artifact already being scanned by another policy, by Scan All, or by a manual scan is counted as `conflict` in the summary, as Scan All does today. It is not scanned twice.
 * **Stop.** A running execution can be stopped, as Scan All executions can today.
-* **Summary.** Each execution records `total`, `submit`, `conflict`, `precondition`, `unsupport`, `unknown` and `missing_refs` counts.
+* **Summary.** Each execution records `total`, `submit`, `conflict`, `precondition`, `unsupport` and `unknown` counts, and the IDs of deleted references in `missing_refs`.
 * **Retention.** Old policy executions are cleaned up by the existing execution sweeper. The default is to keep 1 per policy (configurable with `SCAN_POLICY_EXECUTION_RETENTION_COUNT`). The sweeper keeps any task that still owns an artifact's current scan report. This matters because a scan report's status comes from the task that produced it, and deleting that task would show the report as `Error`. Policies with time-based filters leave artifacts behind whose latest report came from an older run, so this case is common.
 
 ### API (draft)
@@ -163,7 +163,7 @@ Under **Interrogation Services › Vulnerability**, the existing "Schedule to sc
 Policies select a **subset** by design. These cases are documented and shown in the UI:
 
 * With a `tag` filter, untagged artifacts (pushed or pulled by digest only) are **not** scanned.
-* `pulled_within_days` relies on the artifact pull time. When `pull_time_update_disable` is on, pull times are not updated, so the filter cannot match recently pulled images. The UI disables the field and the API warns.
+* `pulled_within_days` relies on the artifact pull time. When `pull_time_update_disable` is on, pull times are not updated, so the filter cannot match recently pulled images. The API accepts the filter and documents this limitation; the UI disables the field and explains why.
 * Accessories (signatures, SBOMs and similar) are not scanned by policies, the same as Scan All.
 * Scan on push is unaffected. Per-project `auto_scan` still scans new pushes.
 
