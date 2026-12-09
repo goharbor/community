@@ -69,6 +69,6 @@
     <text x="20" y="450"><tspan font-weight="bold" fill="#c92100">A</tspan>  The existing "Schedule to scan all" block is unchanged. Policies are additive.</text>
     <text x="20" y="470"><tspan font-weight="bold" fill="#c92100">B</tspan>  Row actions. "Run now" returns 409 while the policy is running; "Delete" on a running policy asks to stop it first.</text>
     <text x="20" y="490"><tspan font-weight="bold" fill="#c92100">C</tspan>  Fail-closed: if all referenced projects or any referenced label is deleted, the run errors and the policy is disabled. It never widens.</text>
-    <text x="20" y="510">Without a default scanner: "New policy", "Run now" and enabling are disabled; list, disable and delete keep working.</text>
+    <text x="20" y="510">Without a default scanner: "Run now" and turning a schedule on are refused; creating, editing, disabling and deleting keep working.</text>
   </g>
 </svg>
